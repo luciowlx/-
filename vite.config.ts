@@ -4,6 +4,8 @@ import { defineConfig } from 'vite';
   import path from 'path';
 
   export default defineConfig({
+    // GitHub Pages 部署基础路径（仓库名为 '-'）
+    base: '/-/',
     plugins: [react()],
     resolve: {
       extensions: ['.js', '.jsx', '.ts', '.tsx', '.json'],

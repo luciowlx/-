@@ -22,6 +22,26 @@
 
 ## 变更历史
 
+### 2026-02-03
+- [Build/Deploy] 配置 GitHub Pages 自动部署
+  - 新增 GitHub Actions 工作流 `.github/workflows/deploy.yml`，支持推送到 main 分支时自动构建并部署
+  - 修改 `vite.config.ts`，添加 `base: '/-/'` 配置以适配仓库路径
+  - 涉及文件：
+    - .github/workflows/deploy.yml（新建）
+    - vite.config.ts（新增 base 配置）
+  - 说明/验证：推送代码后，GitHub Actions 将自动构建并部署到 https://luciowlx.github.io/-/
+
+- [Refactor/Structure] 迁移 skills 目录到 .agent 规范路径
+  - 将 `skills/` 下的 6 个 skill 迁移到 `.agent/skills/`
+  - 涉及文件：
+    - .agent/skills/ai_product_manager/SKILL.md
+    - .agent/skills/ai_ui_designer/SKILL.md
+    - .agent/skills/component_generator/SKILL.md
+    - .agent/skills/frontend_expert/SKILL.md
+    - .agent/skills/product_requirements/SKILL.md
+    - .agent/skills/prototype-prompt-generator/SKILL.md
+  - 说明/验证：skills 现在遵循 `.agent/skills/` 规范路径
+
 ### 2025-10-11
 - [Fix/UX] 数据预处理规则卡片：移除“启用/禁用”开关，仅保留右侧删除按钮；清洗规则将按当前配置执行（不再提供启用开关）
   - 涉及文件：
